@@ -1,170 +1,702 @@
-/* latin-ext */
+/* ------------------------------------------------------------------ */
+/* Fonts                                                               */
+/* ------------------------------------------------------------------ */
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
 @font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
+  font-family: "Fontin";
+  src: url("fonts/Fontin/Fontin-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-display: swap;
 }
-/* latin */
 @font-face {
-  font-family: 'Lato';
+  font-family: "Fontin";
+  src: url("fonts/Fontin/Fontin-Bold.ttf") format("truetype");
   font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fontin";
+  src: url("fonts/Fontin/Fontin-Italic.ttf") format("truetype");
+  font-style: italic;
   font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
 }
 
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
+/*
+  Type roles (Fontin Regular 400 / Fontin Bold 700 only):
+    site name      Bold     2.6rem   ink
+    section (h2)   Bold     2rem     ink, hairline in ink beneath
+    theme (h3)     Regular  1.55rem  ink     big + light = "chapter"
+    paper title    Bold     1.12rem  ink     small + heavy = "item"
+    work name      Bold     1.02rem  link blue
+    body/summary   Regular  1rem     ink-2
+    metadata       Regular  .9rem    muted
+*/
+:root {
+  --paper: #ffffff;
+  --ink: #16171a;
+  --ink-2: #34363b;
+  --muted: #6a6e74;
+  --rule: #e4e6e9;
+  --rule-strong: #c9cdd2;
+  --link: #1a5aa6;
+  --link-hover: #0f3d75;
+  --link-wash: #eaf1fa;
+
+  /* Fontin for Latin; CJK glyphs fall through to readable system CJK faces */
+  --font: "Fontin", "Palatino Linotype", Palatino, Georgia,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    serif;
+
+  --wrap: 1040px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius: 4px;
+  --header-h: 52px;
+  --section-gap: clamp(56px, 8vw, 88px);
+
+  /* One teaser width for every paper, project and research-map figure;
+     publication/project heights follow each image's own aspect ratio,
+     research-map figures share a 16:10 frame (see .pillar-media img) */
+  --thumb-w: 260px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* anchors land just below the sticky header with a little air */
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-synthesis: none; /* only the real Regular, Bold and Italic cuts */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+p { margin: 0 0 1em; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+strong, b { font-weight: 700; }
 
 a {
-  color: #fe6a00e9;
-  text-decoration: none;
-  text-shadow: 0px 0px 1px rgb(235, 255, 58);
-  
-}
-b {
-  color: #ff5005;
+  color: var(--link);
   text-decoration: none;
 }
-c {
-  color: #000000;
-  text-decoration: none;
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 0.15em; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-a.a1 { color:  #fe6a00e9;
-  text-shadow: 0px 0px 0.5px rgb(235, 61, 30);}
-a.a2 { color:  #000000;text-shadow: none;}
-a.a1:focus,
-/* a.a1:hover { color:rgb(95, 23, 110);
-  text-decoration: none;} */
+sup { font-size: .72em; line-height: 0; }
 
-
-a:focus,
-a:hover {
-  color: #f09228;
-  text-decoration: none;
-}
-
-body,
-td,
-th,
-tr,
-p,
-a {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  
-}
-
-strong {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-}
-
-heading {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 25px;
-  /*color: #313164;*/
-  text-decoration: underline;
-  text-decoration-style: solid;
-  -webkit-text-decoration-color: #ad7020;
-  text-decoration-color: #fba524; /* #ac715b; */
-}
-
-heading2 {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 25px;
-  /*color: #313164;*/
-  -webkit-text-decoration-color: #ad7020;
-  text-decoration-color: #fba524; /* #ac715b; */
-}
-
-papertitle {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 700
-}
-
-name {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 28px;
-}
-
-abs {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  color:
-  	#EB6400;
-}
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
-}
-
-.two {
-  width: 160px;
-  height: 160px;
+.sr-only {
   position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+.skip-link {
+  position: absolute;
+  left: 12px; top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-span.highlight {
-  background-color: #ffffd0;
+/* ------------------------------------------------------------------ */
+/* Header                                                              */
+/* ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--header-h);
+}
+.brand {
+  font-size: .95rem;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand:hover { color: var(--ink); text-decoration: none; }
+
+.site-nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  font-size: .95rem;
+  letter-spacing: .01em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.site-nav a:hover { color: var(--link); }
+
+a[href]:active { background-color: var(--link-wash); }
+@keyframes section-arrival {
+  from { background-color: var(--link-wash); }
+  to { background-color: transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section:target .section-head h2 { animation: section-arrival 1s ease-out; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 248px);
+  gap: clamp(32px, 5vw, 60px);
+  align-items: start;
+  padding-top: clamp(40px, 6vw, 64px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: .95rem;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .005em;
+}
+/* Bilingual name. Fontin Bold: cap height .668em, x-height .515em.
+   The divider + Chinese pair is one unbreakable flex unit, centred on
+   ~.31em above the English baseline (between x-height and cap-height
+   centres): vertical-align:middle lands on x-height/2 (.258em), the
+   relative nudge lifts it the rest. The rule is .74em tall, spanning
+   just under the baseline to the cap line. */
+.name-en { white-space: nowrap; }
+.name-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: middle;
+  position: relative;
+  top: -.05em;
+}
+.name-divider {
+  flex: none;
+  width: 1.5px;
+  height: .74em;
+  background: var(--muted);
+  opacity: .55;
+}
+.name-zh {
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: .68em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .08em;
+  margin-right: -.08em;
+  color: var(--muted);
+}
+
+.bio { max-width: 70ch; margin-top: 22px; color: var(--ink-2); }
+.bio strong { color: var(--ink); font-variant-ligatures: none; }
+
+/* Inline citations: brackets/comma stay quiet, each number is its own link */
+.cite {
+  margin-left: .08em;
+  color: var(--muted);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.cite a {
+  padding: 0 .12em;
+  color: var(--link);
+}
+.cite a:hover { text-decoration: underline; text-underline-offset: 0.12em; }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .95rem;
+}
+.contact i { font-size: .95em; }
+
+/* Portrait: 4:5 crop framed on the face (eyes sit near the upper third);
+   the top edge lines up optically with the eyebrow's cap height */
+.portrait { margin: .4rem 0 0; }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border-radius: var(--radius);
+  background: var(--link-wash);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sections                                                            */
+/* ------------------------------------------------------------------ */
+/*
+  Spacing above a section is margin, not padding, so an anchor jump puts
+  the heading itself right under the sticky header.
+*/
+.section { margin-top: var(--section-gap); }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
+}
+.section-head h2,
+.duo h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .005em;
+}
+.section-lead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.legend { display: inline-block; max-width: 100%; }
+
+/* ------------------------------------------------------------------ */
+/* Research map                                                        */
+/* ------------------------------------------------------------------ */
+/*
+  A hairline rail drops from the title box into the gutter between the
+  figures (left) and the topics (right). At each group it bends into the
+  topic heading with a small rounded elbow, level with the figure's top
+  edge; the last elbow ends the rail, so nothing dangles.
+
+  The title frame hugs its text and sits flush left; min-width guarantees
+  the rail (at --rail-x) always leaves from inside its bottom edge.
+*/
+#research {
+  --rail: #a6bbd1;
+  --rail-gap: 48px;                                   /* figure-to-text gutter */
+  --rail-x: calc(var(--thumb-w) + var(--rail-gap) / 2); /* rail sits mid-gutter */
+  --pad: 28px;                                        /* space above each group */
+  --join: calc(var(--pad) + .78rem);                  /* centre of the topic line */
+  --elbow: 10px;
+  --branch: calc(var(--rail-gap) / 2 - 8px);          /* stops short of the text */
+}
+.map-root {
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(100%, calc(var(--rail-x) + 4rem));
+  margin: 18px 0 0;
+  padding: 6px 15px 7px;
+  color: var(--link-hover);
+  border: 1px solid var(--link);
+  border-radius: var(--radius);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.3;
+  font-variant-ligatures: none;
+  text-wrap: balance;
+}
+.pillar {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thumb-w) minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-items: start;
+  padding-top: var(--pad);
+}
+.pillar::before, .pillar::after {
+  content: "";
+  position: absolute;
+  left: var(--rail-x);
+  border: 0 solid var(--rail);
+  pointer-events: none;
+}
+.pillar::before { top: 0; bottom: 0; border-left-width: 1px; }
+.pillar:last-child::before { bottom: auto; height: calc(var(--join) - var(--elbow)); }
+.pillar::after {
+  top: calc(var(--join) - var(--elbow));
+  width: var(--branch);
+  height: var(--elbow);
+  border-left-width: 1px;
+  border-bottom-width: 1px;
+  border-bottom-left-radius: var(--elbow);
+}
+.pillar-body { grid-column: 2; grid-row: 1; }
+.pillar-media { grid-column: 1; grid-row: 1; margin-top: 4px; } /* top edge meets the cap line */
+.pillar h4 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.2; }
+.pillar h4 a { color: var(--ink); }
+.pillar h4 a:hover { color: var(--link); }
+/*
+  Shared teaser frame (research map, publications, projects): one width
+  everywhere, height taken from the image itself, so every figure is shown
+  whole and the hairline frame hugs its real edges (no crop, no letterbox).
+*/
+.pillar-media,
+.pub-thumb {
+  display: block;
+  justify-self: start;
+  align-self: start;
+  width: var(--thumb-w);
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--rule);
+  line-height: 0;
+}
+.pillar-media img,
+.pub-thumb img {
+  width: 100%;
+  height: auto;
+}
+
+/* Research-map figures are pre-cropped from the papers to one shared
+   16:10 landscape frame; the ratio is enforced here on desktop and mobile
+   (object-fit only guards rounding, the assets already match exactly) */
+.pillar-media img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+/* Keep the optical path and camera hardware in both 16:10 thumbnails. */
+.pillar-media[href="#pub-depth"] img,
+#pub-depth .pub-thumb img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.pillar-media { transition: box-shadow .15s ease; }
+.pillar-media:hover { box-shadow: 0 0 0 1px var(--link); }
+
+/* One inline row per work: dot, name, descriptor; wraps with a hanging indent */
+.pillar-works { margin: 0; padding: 0; list-style: none; }
+.pillar-works li { padding: 2px 0 2px 1.1em; text-indent: -1.1em; line-height: 1.5; }
+.pillar-works li::before, .map-key span::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  border: 1px solid var(--link);
+  border-radius: 50%;
+  vertical-align: middle; /* centred on the x-height */
+}
+.pillar-works li::before { margin-right: calc(1.1em - 7px); }
+.pillar-works .is-featured::before, .map-key span:first-child::before { background: var(--link); }
+.pillar-works a { margin-right: .4em; font-weight: 700; white-space: nowrap; }
+.pillar-works span { color: var(--ink-2); font-size: .95rem; }
+.map-key { margin: 16px 0 0; text-align: right; color: var(--muted); font-size: .85rem; }
+.map-key span { white-space: nowrap; margin-left: 14px; }
+.map-key span::before { margin-right: 6px; }
+/* ------------------------------------------------------------------ */
+/* Publications & projects                                             */
+/* ------------------------------------------------------------------ */
+.pub-list { margin: 0; padding: 0; list-style: none; }
+
+.pub {
+  display: grid;
+  grid-template-columns: var(--thumb-w) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 28px);
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pub:first-child { padding-top: 16px; }
+.pub:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.pub-title {
+  font-variant-ligatures: none;
+  margin-bottom: 4px;
+  max-width: 48ch;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.pub-title a { color: var(--ink); }
+.pub-title a:hover { color: var(--link); }
+
+.pub-authors {
+  margin-bottom: 1px;
+  font-size: .93rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pub-authors a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.pub-authors a:hover { color: var(--link); }
+.pub-authors .me { color: var(--ink); font-weight: 700; }
+
+.venue {
+  margin: 0 0 8px;
+  font-size: .9rem;
+  letter-spacing: .01em;
+  color: var(--ink-2);
+}
+.venue-preprint { color: var(--muted); }
+.project-year { color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+
+/* One-line highlight inside a paper entry (Nano-Optics demo photo) */
+.pub-feature {
+  margin: 0 0 8px;
+  max-width: 66ch;
+  padding-left: 10px;
+  border-left: 2px solid var(--link);
+  font-size: .93rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.pub-feature i { margin-right: 4px; color: var(--link); font-size: .9em; }
+
+.pub-summary {
+  margin-bottom: 8px;
+  max-width: 66ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: .93rem;
+}
+
+.brand-yt { color: #d1123f; }
+.brand-locv { color: #0e7490; }
+
+/* Publications and projects sit directly under their h2,
+   so keep the first entry close */
+.section-head + .pub-list { margin-top: 8px; }
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 16px 0;
+}
+.experience-entry + .experience-entry { border-top: 1px solid var(--rule); }
+.experience-entry p { margin: 0; max-width: 68ch; }
+.experience-entry .experience-location,
+.experience-entry .experience-date,
+.experience-entry .experience-mentors { color: var(--muted); font-size: .93rem; }
+.experience-entry .experience-role { margin-bottom: 5px; color: var(--ink-2); }
+.experience-entry .experience-upcoming { color: var(--muted); }
+.experience-entry .experience-mentors { margin-top: 4px; }
+@media (max-width: 600px) {
+  .experience-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .experience-entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* News                                                                */
+/* ------------------------------------------------------------------ */
+.news { margin: 16px 0 0; padding: 0; list-style: none; }
+.news li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+}
+.news p { margin: 0; max-width: 68ch; color: var(--ink-2); }
+.news-date {
+  font-size: .92rem;
+  color: var(--muted);
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: .08em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Service & about                                                     */
+/* ------------------------------------------------------------------ */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 56px);
+}
+.duo h2 {
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+.duo p { max-width: 60ch; color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
+.site-footer {
+  margin-top: clamp(48px, 7vw, 80px);
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.site-footer p { margin: 0 0 4px; }
+.visitor-map { display: flex; justify-content: center; margin-bottom: 16px; }
+.visitor-map:empty { display: none; }
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+/* Research map: narrower figures first, so each work stays on one line */
+@media (max-width: 1000px) {
+  #research { --thumb-w: 200px; }
+}
+
+@media (max-width: 880px) {
+  :root { --thumb-w: 220px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 188px; }
+  #research { --thumb-w: 180px; --rail-gap: 40px; }
+}
+
+@media (max-width: 640px) {
+  /* Single column: every teaser shares one width (full column, capped so
+     square or tall figures never become towering), at its natural height */
+  :root { --header-h: 48px; --thumb-w: min(100%, 440px); }
+  body { font-size: 16.5px; }
+
+  .site-header-inner { gap: 16px; }
+  .site-header nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-nav { padding-right: 24px; }
+
+  /* Compact masthead: portrait sits beside eyebrow + name, bio runs full
+     width below. .hero-text dissolves into the hero grid (source order,
+     and so reading order, is unchanged). */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(84px, 24vw, 108px);
+    column-gap: 18px;
+    row-gap: 0;
+    padding-top: 28px;
+  }
+  .hero-text { display: contents; }
+  .eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero h1 { grid-column: 1; grid-row: 2; align-self: start; font-size: clamp(1.8rem, 8.6vw, 2.1rem); }
+  .hero-field, .hero h1 .name-en, .hero h1 .name-pair { white-space: nowrap; }
+  .hero h1 .name-zh { font-size: .62em; }
+  .portrait { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .bio, .hero .contact { grid-column: 1 / -1; }
+  .bio { margin-top: 18px; }
+
+  .section-head h2, .duo h2 { font-size: 1.7rem; }
+  .section-head { flex-direction: column; }
+  .pub-title { font-size: 1.06rem; }
+
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+  /* Map stacks figure over text; the rail moves to a slim left gutter
+     and each elbow meets its figure's top edge */
+  #research {
+    --thumb-w: min(100%, 440px);
+    --rail-x: 10px;               /* clear of the title frame's rounded corner */
+    --pad: 24px;
+    --join: calc(var(--pad) + 14px);
+    --elbow: 8px;
+    --branch: 10px;
+  }
+  .pillar { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding-left: 26px; }
+  .pillar-media { grid-row: 1; grid-column: 1; margin-top: 0; }
+  .pillar-body { grid-row: 2; grid-column: 1; }
+  .pillar h4 { font-size: 1.2rem; }
+
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0; }
+
+  .duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media print {
+  .site-header, .skip-link, .visitor-map { display: none !important; }
+  body { background: #fff; }
+  a { color: inherit; text-decoration: none; }
 }

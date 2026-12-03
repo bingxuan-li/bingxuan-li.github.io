@@ -1,513 +1,454 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 
-<!-- head -->
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingxuan Li | 李秉轩</title>
+  <meta name="author" content="Bingxuan Li">
+  <meta name="description" content="Bingxuan Li is a Computer Science Ph.D. candidate at NYU working on efficient visual computing for immersive experiences: video generation and world models, 3D vision and computational imaging, and visual representations and rendering.">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Google tag (gtag.js): loaded only on the deployed site, never on file:// or local previews -->
   <script>
     (function () {
-        var a_idx = 0;
-        window.onclick = function (event) {
-            var a = new Array("✨", "🤖", "🥳", "👋", "🦾", "🐽");
+      var h = location.hostname;
+      var isPreview = location.protocol === 'file:' || h === '' || h === 'localhost' ||
+        h === '127.0.0.1' || h === '0.0.0.0' || h === '::1' || h === '[::1]' ||
+        /\.local$/.test(h) || /^(10|192\.168)\./.test(h);
+      window.__isLocalPreview = isPreview;
+      if (isPreview) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-66DNLPJ6PY');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-66DNLPJ6PY';
+      document.head.appendChild(s);
+    }());
+  </script>
+</head>
 
-            var heart = document.createElement("b");
-            heart.onselectstart = new Function('event.returnValue=false');
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-            document.body.appendChild(heart).innerHTML = a[a_idx];
-            a_idx = (a_idx + 1) % a.length;
-            heart.style.cssText = "position: fixed;left:-100%;";
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="#top">Home</a>
+      <nav aria-label="Sections">
+        <ul class="site-nav">
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            var f = 16, 
-                x = event.clientX - f / 2, 
-                y = event.clientY - f,
-                c = randomColor(), 
-                a = 1,
-                s = 1.2; 
+  <main id="main">
 
-            var timer = setInterval(function () { 
-                if (a <= 0) {
-                    document.body.removeChild(heart);
-                    clearInterval(timer);
-                } else {
-                    heart.style.cssText = "font-size:16px;cursor: default;position: fixed;color:" +
-                        c + ";left:" + x + "px;top:" + y + "px;opacity:" + a + ";transform:scale(" +
-                        s + ");";
+    <!-- ============================== Intro ============================== -->
+    <section class="hero wrap" id="top" aria-labelledby="name">
+      <div class="hero-text">
+        <p class="eyebrow">Ph.D. Candidate &middot; <span class="hero-field">Computer Science, NYU</span></p>
+        <h1 id="name"><span class="name-en">Bingxuan Li</span> <span class="name-pair"><span class="name-divider" aria-hidden="true"></span> <span class="name-zh" lang="zh-Hans">李秉轩</span></span></h1>
 
-                    y--;
-                    a -= 0.016;
-                    s += 0.002;
-                }
-            }, 15)
+        <div class="bio">
+          <p>
+            Hi! I am a third-year Computer Science Ph.D. candidate at NYU, advised by
+            Prof. <a href="https://engineering.nyu.edu/faculty/qi-sun" target="_blank" rel="noopener">Qi Sun</a>
+            in the <a href="https://www.immersivecomputinglab.org/" target="_blank" rel="noopener">Immersive Computing Lab</a>.
+          </p>
+          <p>My research interests center on <strong>efficient visual computing</strong> for immersive experiences and extend across generation, perception, and representation. I explore how to make visual systems more efficient by drawing on human perception to guide computation<sup class="cite">[<a href="#pub-pegas" aria-label="Reference 1: Pegas" title="Pegas: Perceptually Guided Heuristics for Accelerating Diffusion-based Video Streaming">1</a>]</sup>, bringing emerging compact sensors to 3D vision<sup class="cite">[<a href="#pub-depth" aria-label="Reference 3: Physically Grounded Monocular Depth via Nanophotonic Wavefront Encoding" title="Physically Grounded Monocular Depth via Nanophotonic Wavefront Encoding">3</a>,<a href="#pub-nano3d" aria-label="Reference 4: Nano-Optics for Depth Sensing" title="Nano-Optics for Depth Sensing">4</a>]</sup>, and rethinking how we represent images<sup class="cite">[<a href="#pub-imagegs" aria-label="Reference 5: Image-GS" title="Image-GS: Content-Adaptive Image Representation via 2D Gaussians">5</a>,<a href="#pub-grids" aria-label="Reference 6: Frequency-Adaptive Gaussian Grids" title="Frequency-Adaptive Gaussian Grids for Efficient Image Representation">6</a>]</sup> and sample light paths<sup class="cite">[<a href="#pub-proxy" aria-label="Reference 7: Proxy Tracing" title="Proxy Tracing: Unbiased Reciprocal Estimation for Optimized Sampling in BDPT">7</a>]</sup>.</p>
+          <p>
+            Prior to NYU, I received my Bachelor's degree with honors from
+            <a href="https://cfcs.pku.edu.cn/english/research/turing_program/introduction1/index.htm" target="_blank" rel="noopener">Turing Class</a>,
+            <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a>.
+            During my undergraduate years, I was honored to be advised by
+            Prof. <a href="https://lishengpku.github.io/" target="_blank" rel="noopener">Sheng Li</a> and
+            Prof. <a href="https://sites.cs.ucsb.edu/~lingqi/" target="_blank" rel="noopener">Lingqi Yan</a>.
+          </p>
+        </div>
 
-        }
-        function randomColor() {
+        <ul class="contact" aria-label="Contact and profiles">
+          <li><a href="mailto:bingxuan.li@nyu.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a></li>
+          <li><a href="https://github.com/bingxuan-li" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="pdf/CV_Bingxuan.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a></li>
+          <li><a href="https://www.linkedin.com/in/bingxuan-li-b71491330/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+          <li><a href="images/wechat.jpg" target="_blank" rel="noopener"><i class="fab fa-weixin" aria-hidden="true"></i> WeChat</a></li>
+        </ul>
+      </div>
 
-            return "rgb(" + (~~(Math.random() * 255)) + "," + (~~(Math.random() * 255)) + "," + (~~(Math
-            .random() * 255)) + ")";
+      <figure class="portrait">
+        <img src="images/personal-cropped.jpg" width="3487" height="4650" alt="Portrait of Bingxuan Li outdoors on a mountain overlook" decoding="async" fetchpriority="high">
+      </figure>
+    </section>
 
-        }
+    <!-- ============================== Research map ============================== -->
+    <section class="section wrap" id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Research map</h2>
+      </div>
+
+      <h3 class="map-root">Efficient Visual Computing for Immersive Experiences</h3>
+      <!-- Topics link to their featured paper; Publications below are listed by year -->
+      <div class="pillars">
+        <article class="pillar" aria-labelledby="area-video">
+          <div class="pillar-body">
+            <h4 id="area-video"><a href="#pub-pegas">Video Generation &amp; World Models</a></h4>
+            <ul class="pillar-works">
+              <li class="is-featured"><a href="#pub-pegas">Pegas</a> <span>Focuses streaming video generation where the viewer looks</span></li>
+              <li><a href="#pub-swam">SWAM</a> <span>Tracks off-screen characters to keep scenes consistent</span></li>
+            </ul>
+          </div>
+          <a class="pillar-media" href="#pub-pegas" aria-label="View Pegas publication"><img src="images/pegas-map.jpg" width="1072" height="670" alt="Pegas result labeled Ours (Balanced): a generated video frame of an adult tabby cat nuzzling a kitten, with a dashed teal box and dot marking the gaze region on the kitten's face and a dashed white box marking a peripheral region" loading="lazy"></a>
+        </article>
+        <article class="pillar" aria-labelledby="area-3d">
+          <div class="pillar-body">
+            <h4 id="area-3d"><a href="#pub-depth">3D Vision &amp; Computational Imaging</a></h4>
+            <ul class="pillar-works">
+              <li class="is-featured"><a href="#pub-depth">Metasurface Depth</a> <span>Encodes monocular depth cues with compact optics</span></li>
+              <li><a href="#pub-nano3d">Nano-Optics</a> <span>Demonstrates a live metasurface depth camera</span></li>
+            </ul>
+          </div>
+          <a class="pillar-media" href="#pub-depth" aria-label="View Metasurface Depth publication"><img src="images/physically_grounded.png" width="1862" height="742" alt="Optical path from the chess pieces to the sensor, above the camera hardware and a micrograph of the metalens" loading="lazy"></a>
+        </article>
+        <article class="pillar" aria-labelledby="area-repr">
+          <div class="pillar-body">
+            <h4 id="area-repr"><a href="#pub-imagegs">Visual Representations &amp; Rendering</a></h4>
+            <ul class="pillar-works">
+              <li class="is-featured"><a href="#pub-imagegs">Image-GS</a> <span>Represents images with content-adaptive 2D Gaussians</span></li>
+              <li><a href="#pub-grids">Gaussian Grids</a> <span>Adapts Gaussian grids to local image frequency</span></li>
+              <li><a href="#pub-proxy">Proxy Tracing</a> <span>Samples hard specular paths in BDPT without bias</span></li>
+            </ul>
+          </div>
+          <a class="pillar-media" href="#pub-imagegs" aria-label="View Image-GS publication"><img src="images/image-gs-map.jpg" width="1280" height="800" alt="Image-GS split view of a swirling painted sky with a bright sun above blue hills and pine trees: left of a diagonal line, teal dots show the spatial distribution of 2D Gaussians; right of it, the reconstructed image" loading="lazy"></a>
+        </article>
+      </div>
+      <p class="map-key"><span>Featured work</span><span>Related work</span></p>
+    </section>
+
+    <!-- ============================== Publications ============================== -->
+    <section class="section wrap" id="publications" aria-labelledby="publications-title">
+      <div class="section-head">
+        <h2 id="publications-title">Publications</h2>
+        <p class="section-lead">Newest first, by venue year (preprints by posting year). <span class="legend"><sup>*</sup> equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup> corresponding author</span></p>
+      </div>
+
+      <ul class="pub-list">
+        <li class="pub" id="pub-grids">
+          <a class="pub-thumb" href="https://evdkv.github.io/projects/gaussian-grids/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/gaussian-grid-teaser.png" width="2040" height="1260" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://evdkv.github.io/projects/gaussian-grids/index.html" target="_blank" rel="noopener">Frequency-Adaptive Gaussian Grids for Efficient Image Representation</a></h3>
+            <p class="pub-authors">
+              <a href="https://evdkv.github.io/" target="_blank" rel="noopener">Anatolii Evdokimov</a>,
+              <a href="https://sdiolatz.info" target="_blank" rel="noopener">Stavros Diolatzis</a>,
+              <strong class="me">Bingxuan Li</strong>,
+              <a href="https://akshayjindal.com/" target="_blank" rel="noopener">Akshay Jindal</a>,
+              <a href="https://patsorn.me" target="_blank" rel="noopener">Patsorn Sangkloy</a>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a>
+            </p>
+            <p class="venue">WACV 2027</p>
+            <p class="pub-summary">We represent images with 2D Gaussians that anchor multi-resolution feature grids, sized to local frequency content: high-capacity grids go only where detail demands them, while a global canvas grid covers smooth regions.</p>
+            <p class="pub-links">
+              <a href="https://arxiv.org/pdf/2610.38007" target="_blank" rel="noopener">Paper</a>
+              <a href="https://evdkv.github.io/projects/gaussian-grids/index.html" target="_blank" rel="noopener">Project</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-pegas">
+          <a class="pub-thumb" href="https://arxiv.org/abs/2611.40169" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/pegas-photo.jpg" width="1195" height="687" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.40169" target="_blank" rel="noopener">Pegas: Perceptually Guided Heuristics for Accelerating Diffusion-based Video Streaming</a></h3>
+            <p class="pub-authors">
+              <strong class="me">Bingxuan Li</strong><sup>*</sup>,
+              <a href="https://gulpinhenry.github.io/" target="_blank" rel="noopener">Henry Kam</a><sup>*</sup>,
+              Colin Groth, Finley Torrens, <a href="https://www.saiqianzhang.com/" target="_blank" rel="noopener">Sai Qian Zhang</a>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a>
+            </p>
+            <p class="venue venue-preprint">arXiv preprint, 2026</p>
+            <p class="pub-summary">We use the viewer's gaze to guide denoising, super-resolution, and decoding, accelerating streaming video generation while reducing peak memory use.</p>
+            <p class="pub-links"><a href="https://arxiv.org/abs/2611.40169" target="_blank" rel="noopener">Paper</a></p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-swam">
+          <a class="pub-thumb" href="https://arxiv.org/abs/2611.30042" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/swam.png" width="1600" height="900" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.30042" target="_blank" rel="noopener">SWAM: State-aware World Action Model for Multi-Agent 3D Environments</a></h3>
+            <p class="pub-authors">
+              <a href="https://jennakangg.github.io/" target="_blank" rel="noopener">Jenna Kang</a>,
+              <strong class="me">Bingxuan Li</strong>,
+              Colin Groth, Anatolii Evdokimov, <a href="https://www.saiqianzhang.com/" target="_blank" rel="noopener">Sai Qian Zhang</a>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a>
+            </p>
+            <p class="venue venue-preprint">arXiv preprint, 2026</p>
+            <p class="pub-summary">We track game characters from their actions even while they are off screen, then use their predicted states to guide video generation when they return to view.</p>
+            <p class="pub-links"><a href="https://arxiv.org/abs/2611.30042" target="_blank" rel="noopener">Paper</a></p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-depth">
+          <a class="pub-thumb" href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/physically_grounded.png" width="1862" height="742" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/" target="_blank" rel="noopener">Physically Grounded Monocular Depth via Nanophotonic Wavefront Encoding</a></h3>
+            <p class="pub-authors">
+              <strong class="me">Bingxuan Li</strong><sup>*</sup>,
+              Jiahao Wu<sup>*</sup>, Yuan Xu<sup>*</sup>, Zezheng Zhu,
+              <a href="https://yunxiangzhang.github.io/" target="_blank" rel="noopener">Yunxiang Zhang</a>,
+              <a href="https://kenchen10.github.io/" target="_blank" rel="noopener">Kenneth Chen</a>,
+              Yanqi Liang,
+              <a href="https://www.apam.columbia.edu/faculty/nanfang-yu" target="_blank" rel="noopener">Nanfang Yu</a><sup>&dagger;</sup>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a><sup>&dagger;</sup>
+            </p>
+            <p class="venue">ECCV 2026</p>
+            <p class="pub-summary">We introduce a nanophotonic metalens that physically encodes metric depth into a single monocular image and adapt depth foundation models to recover accurate metric scale.</p>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2503.15770" target="_blank" rel="noopener">Paper</a>
+              <a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/" target="_blank" rel="noopener">Project</a>
+              <a href="https://github.com/bingxuan-li/metasurface-depth-eccv2026" target="_blank" rel="noopener">Code</a>
+              <a href="https://www.youtube.com/watch?v=Qkb4nXjKlwU" target="_blank" rel="noopener">Video</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-imagegs">
+          <a class="pub-thumb" href="https://arxiv.org/abs/2407.01866/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/image-gs-map.jpg" width="1280" height="800" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2407.01866/" target="_blank" rel="noopener">Image-GS: Content-Adaptive Image Representation via 2D Gaussians</a></h3>
+            <p class="pub-authors">
+              <a href="https://yunxiangzhang.github.io/" target="_blank" rel="noopener">Yunxiang Zhang</a><sup>*</sup>,
+              <strong class="me">Bingxuan Li</strong><sup>*</sup>,
+              <a href="https://www.alexku.me/" target="_blank" rel="noopener">Alexandr Kuznetsov</a>,
+              <a href="https://www.akshayjindal.com/" target="_blank" rel="noopener">Akshay Jindal</a>,
+              <a href="https://www.sdiolatz.info/" target="_blank" rel="noopener">Stavros Diolatzis</a>,
+              <a href="https://kenchen10.github.io" target="_blank" rel="noopener">Kenneth Chen</a>,
+              <a href="https://www.intel.com/content/www/us/en/developer/articles/community/gpu-researchers-anton-sochenov.html" target="_blank" rel="noopener">Anton Sochenov</a>,
+              <a href="http://kaplanyan.com/" target="_blank" rel="noopener">Anton Kaplanyan</a>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a><sup>&dagger;</sup>
+            </p>
+            <p class="venue">SIGGRAPH 2025</p>
+            <p class="pub-summary">We present Image-GS, a content-adaptive neural image representation using anisotropic 2D Gaussians, offering high memory efficiency, fast random access, and flexible fidelity control for real-time graphics.</p>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2407.01866/" target="_blank" rel="noopener">Paper</a>
+              <a href="https://kenchen10.github.io/projects/imggs/index.html" target="_blank" rel="noopener">Project</a>
+              <a href="https://github.com/NYU-ICL/image-gs" target="_blank" rel="noopener">Code</a>
+              <a href="https://www.youtube.com/watch?v=_WjU5d26Cc4" target="_blank" rel="noopener"><i class="fab fa-youtube brand-yt" aria-hidden="true"></i> Two Minute Papers</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-nano3d">
+          <a class="pub-thumb" href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/nano-optics-siggraph-feature.png" width="800" height="534" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank" rel="noopener">Nano-Optics for Depth Sensing</a></h3>
+            <p class="pub-authors">
+              Yuan Xu<sup>*</sup>,
+              <strong class="me">Bingxuan Li</strong><sup>*</sup>,
+              Jiahao Wu<sup>*</sup>,
+              Zezheng Zhu,
+              <a href="https://yunxiangzhang.github.io/" target="_blank" rel="noopener">Yunxiang Zhang</a>,
+              <a href="https://www.apam.columbia.edu/faculty/nanfang-yu" target="_blank" rel="noopener">Nanfang Yu</a>,
+              <a href="https://qisun.me" target="_blank" rel="noopener">Qi Sun</a><sup>&dagger;</sup>
+            </p>
+            <p class="venue">SIGGRAPH 2025 Emerging Technologies</p>
+            <p class="pub-summary">We built a metasurface-based depth camera and a neural decoder for accurate monocular metric depth estimation. We demonstrated it at SIGGRAPH&nbsp;2025.</p>
+            <p class="pub-feature"><i class="fa-solid fa-camera" aria-hidden="true"></i> A photo of our SIGGRAPH 2025 Emerging Technologies demo is featured on the <a href="https://s2026.siggraph.org/submit-to-siggraph/" target="_blank" rel="noopener">SIGGRAPH 2026 submissions page</a>.</p>
+            <p class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank" rel="noopener">Paper</a>
+              <a href="https://s2025schedule.siggraph.org/index.html%3Fpost_type%3Dpage%26p%3D14%26id%3Dgensub_231%26sess%3Dsess257.html" target="_blank" rel="noopener">Demo</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub" id="pub-proxy">
+          <a class="pub-thumb" href="https://tim-1e.github.io/ProxyTracing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/proxy-tracing.png" width="627" height="406" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://tim-1e.github.io/ProxyTracing/" target="_blank" rel="noopener">Proxy Tracing: Unbiased Reciprocal Estimation for Optimized Sampling in BDPT</a></h3>
+            <p class="pub-authors">
+              Fujia Su<sup>*</sup>,
+              <strong class="me">Bingxuan Li</strong><sup>*</sup>,
+              Qingyang Yin, Yanchen Zhang,
+              <a href="https://lishengpku.github.io/" target="_blank" rel="noopener">Sheng Li</a><sup>&dagger;</sup>
+            </p>
+            <p class="venue">ACM Transactions on Graphics (SIGGRAPH 2024)</p>
+            <p class="pub-summary">We propose a novel sampling method to handle challenging specular/glossy paths in bidirectional path tracing (BDPT), significantly improving rendering efficiency while ensuring unbiasedness.</p>
+            <p class="pub-links">
+              <a href="https://tim-1e.github.io/ProxyTracing/Paper.pdf" target="_blank" rel="noopener">Paper</a>
+              <a href="https://tim-1e.github.io/ProxyTracing/" target="_blank" rel="noopener">Project</a>
+              <a href="https://github.com/ssufujia/SPCBPT-OptiX7/tree/DropOutTracing" target="_blank" rel="noopener">Code</a>
+              <a href="https://tim-1e.github.io/ProxyTracing/video.mp4" target="_blank" rel="noopener">Video</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Work Experience</h2>
+      </div>
+      <article class="experience-entry">
+        <div class="experience-meta">
+          <p class="experience-date">Summer 2027</p>
+          <p class="experience-location">San Jose, CA</p>
+        </div>
+        <div>
+          <h3 class="pub-title">TikTok · Neural Graphics and World Models</h3>
+          <p class="experience-role">Incoming Research Scientist Intern</p>
+          <p class="experience-upcoming">I will be returning to TikTok in summer 2027 to work on world models.</p>
+        </div>
+      </article>
+      <article class="experience-entry">
+        <div class="experience-meta">
+          <p class="experience-date">Summer 2026</p>
+          <p class="experience-location">San Jose, CA</p>
+        </div>
+        <div>
+          <h3 class="pub-title">TikTok · 3D Graphics</h3>
+          <p class="experience-role">Research Scientist Intern</p>
+          <p>My work applied DPO to motion generation, yielding higher-quality motion with substantially fewer artifacts.</p>
+          <p class="experience-mentors">Mentored by <a href="https://www.yilizhao.net/" target="_blank" rel="noopener">Yili Zhao</a>, <a href="https://cs.nyu.edu/~sw4429/" target="_blank" rel="noopener">Siqi Wang</a>, and Xinhao Song.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================== News ============================== -->
+    <section class="section wrap" id="news" aria-labelledby="news-title">
+      <div class="section-head">
+        <h2 id="news-title">News</h2>
+      </div>
+      <ul class="news">
+        <li>
+          <span class="news-date">2026</span>
+          <p>A photo of our <a href="https://s2025schedule.siggraph.org/index.html%3Fpost_type%3Dpage%26p%3D14%26id%3Dgensub_231%26sess%3Dsess257.html" target="_blank" rel="noopener">SIGGRAPH 2025 Emerging Technologies demo</a> of <a href="#pub-nano3d">Nano-Optics for Depth Sensing</a> is featured on the <a href="https://s2026.siggraph.org/submit-to-siggraph/" target="_blank" rel="noopener">SIGGRAPH 2026 submissions page</a>.</p>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <p>The <a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/" target="_blank" rel="noopener">project page</a> and <a href="https://github.com/bingxuan-li/metasurface-depth-eccv2026" target="_blank" rel="noopener">code</a> for our ECCV 2026 paper on nanophotonic depth encoding are now available.</p>
+        </li>
+        <li>
+          <span class="news-date">May 2026</span>
+          <p>I started a research internship at TikTok's San Jose office, working with Dr. <a href="https://www.yilizhao.net/" target="_blank" rel="noopener">Yili Zhao</a>, Dr. <a href="https://cs.nyu.edu/~sw4429/" target="_blank" rel="noopener">Siqi Wang</a>, and Xinhao Song.</p>
+        </li>
+        <li>
+          <span class="news-date">Nov 2025</span>
+          <p>I passed my qualification exam.</p>
+        </li>
+        <li>
+          <span class="news-date">Nov 2025</span>
+          <p>Thanks to <a href="https://users.cg.tuwien.ac.at/zsolnai/about/" target="_blank" rel="noopener">Károly Zsolnai-Fehér</a> for featuring <a href="https://github.com/NYU-ICL/image-gs" target="_blank" rel="noopener">Image-GS</a> on <a href="https://www.youtube.com/watch?v=_WjU5d26Cc4" target="_blank" rel="noopener"><i class="fab fa-youtube brand-yt" aria-hidden="true"></i> Two Minute Papers</a> and to <a href="https://www.linkedin.com/in/shubham-anand-91a10b211/" target="_blank" rel="noopener">Shubham Anand</a> for the <a href="https://learnopencv.com/image-gs-image-reconstruction-using-2d-gaussians/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket brand-locv" aria-hidden="true"></i> LearnOpenCV</a> tutorial!</p>
+        </li>
+        <li>
+          <span class="news-date">Aug 2025</span>
+          <p>I presented the <a href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank" rel="noopener">Nano-3D</a> E-Tech demo at SIGGRAPH 2025 in Vancouver.</p>
+        </li>
+        <li>
+          <span class="news-date">May 2025</span>
+          <p><a href="https://arxiv.org/abs/2407.01866/" target="_blank" rel="noopener">Image-GS</a> and <a href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank" rel="noopener">Nano-3D</a> were accepted to SIGGRAPH 2025.</p>
+        </li>
+        <li>
+          <span class="news-date">Aug 2024</span>
+          <p>I presented <a href="https://tim-1e.github.io/ProxyTracing/" target="_blank" rel="noopener">Proxy Tracing</a> at SIGGRAPH 2024 in Denver.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================== Projects ============================== -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Selected Projects</h2>
+      </div>
+      <ul class="pub-list">
+        <li class="pub">
+          <a class="pub-thumb" href="https://github.com/bingxuan-li/EasyRender" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/water.png" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://github.com/bingxuan-li/EasyRender" target="_blank" rel="noopener">EasyRender <i class="fab fa-github" aria-hidden="true"></i><span class="sr-only"> (GitHub repository)</span></a></h3>
+            <p class="venue project-year"><time datetime="2024">2024</time></p>
+            <p class="pub-summary">
+              We present EasyRender, a scalable, high-performance ray tracing renderer built upon OptiX 8.0, featuring modular architecture,
+              support for pbrt-v3 scenes and Disney Principled Materials, and implementations of advanced physically based rendering algorithms.
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <a class="pub-thumb" href="https://github.com/Potato256/my-mitsuba" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/ROMA.png" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://github.com/Potato256/my-mitsuba" target="_blank" rel="noopener">ROMA on Mitsuba <i class="fab fa-github" aria-hidden="true"></i><span class="sr-only"> (GitHub repository)</span></a></h3>
+            <p class="venue project-year"><time datetime="2023">2023</time></p>
+            <p class="pub-summary">
+              This project explores the further applications of
+              <a href="https://zheng95z.github.io/publications/roma23" target="_blank" rel="noopener">ROMA</a>
+              in rendering, implemented on Mitsuba 0.6. We primarily focused on enhancing the performance of ray tracing using ROMA, a novel acceleration method.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================== Service & About ============================== -->
+    <section class="section wrap duo" id="about" aria-label="Service and about me">
+      <div>
+        <h2 id="service-title">Service</h2>
+        <p><strong>Reviewer:</strong> SIGGRAPH, SIGGRAPH Asia, TVCG, PG</p>
+      </div>
+      <div>
+        <h2 id="about-title">About Me</h2>
+        <p>I enjoy reading, gaming, photography and other nerdy stuff outside of work.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="visitor-map" id="visitor-map"></div>
+      <p>
+        Originally adapted from <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron</a>'s website and deployed on
+        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. Last updated: Dec. 3, 2026
+      </p>
+      <p>&copy; 2026 Bingxuan Li</p>
+    </div>
+  </footer>
+
+  <!-- ClustrMaps visitor map: deployed site only -->
+  <script>
+    (function () {
+      if (window.__isLocalPreview) return;
+      var holder = document.getElementById('visitor-map');
+      var s = document.createElement('script');
+      s.id = 'clustrmaps';
+      s.src = 'https://cdn.clustrmaps.com/map_v2.js?cl=000000&w=a&t=tt&d=NeZzG10WdpN8qzKkIbSsdvul2fS8zmGQF4mQ3TPy4wY&co=ffffff&ct=5b5858';
+      holder.appendChild(s);
     }());
   </script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-66DNLPJ6PY"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-66DNLPJ6PY');
-  </script>
-
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>Bingxuan Li   |  李秉轩</title>
-  
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-	<link rel="icon" type="image/png" href="images/icon.png">
-
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-  <meta name="author" content="Bingxuan Li">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-</head>
-
-<!-- bib hide -->
-<script type="text/javascript">
-  function hideshow(which){
-  if (!document.getElementById)
-  return
-  if (which.style.display=="block")
-  which.style.display="none"
-  else
-  which.style.display="block"
-  }
-</script>
-
-<!-- body -->
-<body>
-  <!-- self-intro -->
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2%;width:55%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Bingxuan Li | 李秉轩</name>
-              </p>
-
-              <p style="text-align: justify">
-              <intro>
-                <p>
-                  Hi! I am a third-year Computer Science Ph.D. candidate at NYU,
-                  advised by 
-                  Prof. <a href="https://engineering.nyu.edu/faculty/qi-sun" target="_blank">Qi Sun</a> 
-                  in the 
-                  <a href="https://www.immersivecomputinglab.org/">Immersive Computing Lab</a>. 
-                </p>
-                <p>
-                  My research lies at the intersection of deep learning and computer graphics, with a focus on
-                  <strong>efficient visual representations and 3D visual understanding</strong>.
-                  My recent work spans physics-informed monocular depth estimation and Gaussian representations.
-                  I am also exploring video generation and world models.
-                </p>
-                <p>
-                  Prior to NYU, I received my Bachelor's degree with honors from 
-                  <a href="https://cfcs.pku.edu.cn/english/research/turing_program/introduction1/index.htm" target="_blank">
-                   <d>Turing Class</d>
-                  </a>, 
-                  <a href="https://english.pku.edu.cn/" target="_blank">
-                    <d>Peking University</d>
-                  </a>. 
-                 During my undergraduate years, I was honored to be advised by 
-                 Prof. <a href="https://lishengpku.github.io/" target="_blank">Sheng Li</a> and 
-                 Prof. <a href="https://sites.cs.ucsb.edu/~lingqi/" target="_blank"><d>Lingqi Yan</d></a>. 
-                </p>
-                <!-- <p style="font-size: 1.1em; color: red;">
-                  <em>I am actively seeking a research internship for Summer 2026!</em>
-                </p> -->
-
-              </intro>
-              <p style="text-align:center">
-                <a href="mailto:bingxuan.li@nyu.edu" target="_blank"> Email </a> &nbsp/&nbsp
-                <a href="https://github.com/bingxuan-li" target="_blank"> Github </a>&nbsp/&nbsp
-                <a href="pdf/CV_Bingxuan.pdf" target="_blank"> CV </a>&nbsp/&nbsp
-                <a href="https://www.linkedin.com/in/bingxuan-li-b71491330/" target="_blank"> LinkedIn </a>&nbsp/&nbsp
-                <a href="images/wechat.jpg" target="_blank"> WeChat </a></a>&nbsp
-              </p>
-            </td>
-
-            <td style="padding:0%; width:26%; max-width:26%;"> <!-- move the photo a bit left -->
-              <br>
-              <!-- <br> -->
-              <img style="padding:1%; width:100%; max-width:80%;  display: block; margin-left: auto; margin-right: auto; " alt="profile photo" src="images/personal-cropped.jpg" class="hoverZoomLink">
-              <!-- <a href="https://hits.seeyoufarm.com" target="_blank">
-                <img 
-                  src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2Fbingxuan-li&count_bg=%23ED7E21&title_bg=%23555555&icon=pluscodes.svg&icon_color=%23E7E7E7&title=hits&edge_flat=false"
-                  style="display: block; margin-left: auto; margin-right: auto; width: 42%;"/>
-              </a> -->
-            </td>
-            <!-- <td style="padding:5%;width:37%;max-width:37%"> 
-              <img style="width:100%;max-width:100%" alt="profile photo" src="images/face3.jpg" class="hoverZoomLink">
-              <a href="https://hits.seeyoufarm.com" target="_blank"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgeng-haoran.github.io&count_bg=%23FF8400&title_bg=%23545353&icon=tableau.svg&icon_color=%23F3F209&title=hits&edge_flat=false"/></a>
-            </td> -->
-          </tr>
-        </tbody></table>
-        <p style="text-align:center; color:#d00000; font-style:italic; margin:4px 0 0;">
-          Seeking Summer 2027 research internships in computer vision and graphics,<br>
-          particularly generative modeling, neural rendering, and 3D/4D reconstruction.
-        </p>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    </tr>
-  </tbody></table>
-
-
-  <!----------------------------------------------------------------------->
-  <!------------------------------ News ------------------------------->
-  <!----------------------------------------------------------------------->
-  <table style="width:100%;border:0px;border-spacing:0px 35px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <br>
-    <heading>News</heading>
-    <br>
-    <table width="100%" align="center" border="0" cellpadding="10">
-            <tr>
-              <td>
-                <li>
-                  <strong>Sep 2026: </strong> The <a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/">project page</a> and <a href="https://github.com/bingxuan-li/metasurface-depth-eccv2026">code</a> for our ECCV 2026 paper on nanophotonic depth encoding are now available.
-                </li>
-                <br>
-                <li>
-                  <strong>May 2026: </strong> I started a research internship at TikTok's San Jose office, working with Dr. <a href="https://www.yilizhao.net/" target="_blank">Yili Zhao</a>, Dr. <a href="https://cs.nyu.edu/~sw4429/" target="_blank">Siqi Wang</a>, and Xinhao Song.
-                </li>
-                <br>
-                <li>
-                  <strong>Nov 2025: </strong> I passed my qualification exam.
-                </li>
-                <br>
-                <li>
-                  <strong>Nov 2025: </strong> Thanks <a href="https://users.cg.tuwien.ac.at/zsolnai/about/">Károly Zsolnai-Fehér</a> for featuring <a href="https://github.com/NYU-ICL/image-gs">Image-GS</a> on <a href="https://www.youtube.com/watch?v=_WjU5d26Cc4"><span style="color: #e0144c;"> <i class="fab fa-youtube"></i> Two Minute Papers</span></a> and <a href="https://www.linkedin.com/in/shubham-anand-91a10b211/">Shubham Anand</a> for creating a thorough and well-explained tutorial on <a href="https://learnopencv.com/image-gs-image-reconstruction-using-2d-gaussians/"><span style="color: #4cc9f0;"> <i class="fa-solid fa-rocket"></i> LearnOpenCV</span></a>!
-                </li>
-                <br>
-                <li>
-                  <strong>Aug 2025: </strong> I presented <a href="https://dl.acm.org/doi/10.1145/3721257.3734027">Nano-3D</a> E-Tech demo at SIGGRAPH 2025 in Vancouver.
-                </li>
-                <br>
-                <li>
-                  <strong>May 2025: </strong> <a href="https://arxiv.org/abs/2407.01866/" target="_blank">Image-GS</a> and <a href="https://dl.acm.org/doi/10.1145/3721257.3734027">Nano-3D</a> were accepted to SIGGRAPH 2025.
-                </li>
-                <br>
-                <li>
-                  <strong>August 2024: </strong> I presented <a href="https://tim-1e.github.io/ProxyTracing/">Proxy Tracing</a> at SIGGRAPH 2024 in Denver.
-                </li>
-              </td>
-            </tr>
-          </table>
-          <br>
-
-  
-
-  <!----------------------------------------------------------------------->
-  <!------------------------------ Research ------------------------------->
-  <!----------------------------------------------------------------------->
-  <table style="width:100%;border:0px;border-spacing:0px 35px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <br>
-    <heading>Research</heading>
-    <br>
-    * denotes equal contributions; &#8224; denotes corresponding authors.
-
-  <tr>
-    <td style="width:42%;padding:.75%;">
-      <img src="images/pegas.png" alt="Overview of gaze-guided video generation in Pegas" style="width:100%;max-width:320px;height:auto;">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://arxiv.org/abs/2611.40169"><papertitle>Pegas: Perceptually Guided Heuristics for Accelerating Diffusion-based Video Streaming</papertitle></a>
-      <br>
-      <strong>Bingxuan Li*</strong>, <a class="a2" href="https://gulpinhenry.github.io/">Henry Kam*</a>, Colin Groth, Finley Torrens, Sai Qian Zhang, <a class="a2" href="https://qisun.me">Qi Sun</a>
-      <br>
-      <a href="https://arxiv.org/abs/2611.40169">Paper</a>
-      <br>
-      <em><strong>arXiv preprint, 2026</strong></em>
-      <p>We use the viewer's gaze to guide denoising, super-resolution, and decoding, accelerating streaming video generation while reducing peak memory use.</p>
-    </td>
-  </tr>
-
-  <tr>
-    <td style="width:42%;padding:.75%;">
-      <img src="images/swam.png" alt="SWAM character state model" style="width:100%;max-width:320px;height:auto;">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://arxiv.org/abs/2611.30042"><papertitle>SWAM: State-aware World Action Model for Multi-Agent 3D Environments</papertitle></a>
-      <br>
-      <a class="a2" href="https://jennakangg.github.io/">Jenna Kang</a>, <strong>Bingxuan Li</strong>, Colin Groth, Anatolii Evdokimov, Sai Zhang, <a class="a2" href="https://qisun.me">Qi Sun</a>
-      <br>
-      <a href="https://arxiv.org/abs/2611.30042">Paper</a>
-      <br>
-      <em><strong>arXiv preprint, 2026</strong></em>
-      <p>We track game characters from their actions even while they are off screen, then use their predicted states to guide video generation when they return to view.</p>
-    </td>
-  </tr>
-
-  <!----------------------------------------------------------------------->
-  <!------------------------------- Physically Grounded Monocular Depth -------------------------------->
-  <!----------------------------------------------------------------------->
-  <tr>
-    <td style="width:42%; text-align:left; padding:0;">
-      <img src='images/physically_grounded.png' width="320" height="145" style="display:block;margin-left:-15px;">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/" target="_blank">
-        <papertitle>
-          Physically Grounded Monocular Depth via Nanophotonic Wavefront Encoding
-        </papertitle>
-      </a>
-      <br>
-      <strong>Bingxuan Li*</strong>,
-      Jiahao Wu*, Yuan Xu*, Zezheng Zhu, 
-      <a class="a2" href="https://yunxiangzhang.github.io/" target="_blank">Yunxiang Zhang</a>,
-      <a class="a2" href="https://kenchen10.github.io/" target="_blank">Kenneth Chen</a>,
-      Yanqi Liang,
-      <a class="a2" href="https://www.apam.columbia.edu/faculty/nanfang-yu" target="_blank">Nanfang Yu<span>&#8224;</span></a>,
-      <a class="a2" href="https://qisun.me" target="_blank">Qi Sun<span>&#8224;</span></a>
-      <br>
-      <a href="https://arxiv.org/abs/2503.15770">Paper</a> /
-      <a href="https://bingxuan-li.github.io/metasurface-depth-eccv2026/">Project</a> /
-      <a href="https://github.com/bingxuan-li/metasurface-depth-eccv2026">Code</a> /
-      <a href="https://www.youtube.com/watch?v=Qkb4nXjKlwU">Video</a>
-      <br>
-      <em><strong>ECCV 2026</strong></em>
-      
-      <br>
-      <p>
-        We introduce a nanophotonic metalens that physically encodes metric depth into a single monocular image and adapt depth foundation models to recover accurate metric scale.
-      </p>
-    </td>
-  </tr>
-
-  
-  <!----------------------------------------------------------------------->
-  <!------------------------------ Image-GS ------------------------------->
-  <!----------------------------------------------------------------------->
-  <tr>
-    <td style="width:42%;padding:.75%;">
-      <img src='images/image-gs.jpg' width="270" height="260">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://arxiv.org/abs/2407.01866/" target="_blank">
-        <papertitle>
-          Image-GS: Content-Adaptive Image Representation via 2D Gaussians
-        </papertitle>
-      </a>
-      <br>
-      <a class="a2" href="https://yunxiangzhang.github.io/" target="_blank">Yunxiang Zhang*</a>,
-      <strong>Bingxuan Li*</strong>,
-      <a class="a2" href="https://www.alexku.me/" target="_blank">Alexandr Kuznetsov</a>,
-      <a class="a2" href="https://www.akshayjindal.com/" target="_blank">Akshay Jindal</a>,
-      <a class="a2" href="https://www.sdiolatz.info/" target="_blank">Stavros Diolatzis</a>,
-      <a class="a2" href="https://kenchen10.github.io" target="_blank">Kenneth Chen</a>.
-      <a class="a2" href="https://www.intel.com/content/www/us/en/developer/articles/community/gpu-researchers-anton-sochenov.html" target="_blank">Anton Sochenov</a>,
-      <a class="a2" href="http://kaplanyan.com/" target="_blank">Anton Kaplanyan</a>,
-      <a class="a2" href="https://qisun.me" target="_blank">Qi Sun<span>&#8224;</span></a>
-      <br>
-      <a href="https://arxiv.org/abs/2407.01866/">Paper</a> /
-      <a href="https://kenchen10.github.io/projects/imggs/index.html" target="_blank">Project</a> /
-      <a href="https://github.com/NYU-ICL/image-gs">Code</a> /
-      <a href="https://www.youtube.com/watch?v=_WjU5d26Cc4" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true" style="color: #e0144c;"></i> Two Minute Papers</a>
-      <br>
-      <em><strong>SIGGRAPH 2025</strong></em>
-      <br> 
-      <p>
-        We present Image-GS, a content-adaptive neural image representation using anisotropic 2D Gaussians, offering high memory efficiency, fast random access, and flexible fidelity control for real-time graphics.
-      </p>
-    </td>
-  </tr>
-  
-  <!----------------------------------------------------------------------->
-  <!--------------------------- Proxy-Tracing ----------------------------->
-  <!--------------- https://tim-1e.github.io/ProxyTracing/ ---------------->
-  <!----------------------------------------------------------------------->
-  <tr>
-    <td style="width:42%">
-      <img src='images/proxy-tracing.png' width="280" height="200">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://tim-1e.github.io/ProxyTracing/" target="_blank">
-        <papertitle>
-          Proxy Tracing: Unbiased Reciprocal Estimation for Optimized Sampling in BDPT
-        </papertitle>
-      </a>
-      <br>
-      Fujia Su*,
-      <strong>Bingxuan Li*</strong>,
-      Qingyang Yin,
-      Yanchen Zhang,
-      <a class="a2" href="https://lishengpku.github.io/" target="_blank">Sheng Li<span>&#8224;</span></a>
-      <br>
-      <a href="https://tim-1e.github.io/ProxyTracing/Paper.pdf" target="_blank">Paper</a> /
-      <a href="https://tim-1e.github.io/ProxyTracing/" target="_blank">Project</a> / 
-      <a href="https://github.com/ssufujia/SPCBPT-OptiX7/tree/DropOutTracing" target="_blank">Code</a> /
-      <a href="https://tim-1e.github.io/ProxyTracing/video.mp4" target="_blank">Video</a>
-      <br>
-      <em><strong>ACM Transactions on Graphics (SIGGRAPH 2024)</strong></em>
-      <p> 
-        We propose a novel sampling method to handle challenging specular/glossy paths in bidirectional path tracing (BDPT), significantly improving rendering efficiency while ensuring unbiasedness.
-      </p>
-    </td>
-  </tr>
-  
-
-  
-  <!----------------------------------------------------------------------->
-  <!------------------------------- Nano3d -------------------------------->
-  <!----------------------------------------------------------------------->
-  <tr>
-    <td style="width:42%">
-      <img src='images/nano3d.jpg' width="280" height="220">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://dl.acm.org/doi/10.1145/3721257.3734027" target="_blank">
-        <papertitle>
-          Nano-Optics for Depth Sensing
-        </papertitle>
-      </a>
-      <br>
-      Yuan Xu*,
-      <strong>Bingxuan Li*</strong>,
-      Jiahao Wu*,
-      <a class="a2" href="https://yunxiangzhang.github.io/" target="_blank">Yunxiang Zhang</a>,
-      Zezheng Zhu,
-      <a class="a2" href="https://www.apam.columbia.edu/faculty/nanfang-yu" target="_blank">Nanfang Yu</a>,
-      <a class="a2" href="https://qisun.me" target="_blank">Qi Sun<span>&#8224;</span></a>
-      <br>
-      <a href="https://dl.acm.org/doi/10.1145/3721257.3734027">Paper</a>
-      <br>
-      <em><strong>SIGGRAPH 2025 Emerging Technologies</strong></em>
-
-      <br>
-      <p>
-        We built a metasurface-based depth camera and a neural decoder for accurate monocular metric depth estimation. The system was demonstrated at SIGGRAPH 2025.
-      </p>
-    </td>
-  </tr>
-
-  <!-------------------------------------------------------------------------->
-  <!--------------------- Frequency-Adaptive Gaussian Grids ------------------->
-  <!-------------------------------------------------------------------------->
-  <tr>
-    <td style="width:42%; text-align:left; padding:0;">
-      <img src="images/gaussian-grid-teaser.png" width="320" style="display:block;margin-left:-15px;" alt="Frequency-Adaptive Gaussian Grids teaser">
-    </td>
-    <td style="width:60%;background-color:#ffffff">
-      <a href="https://evdkv.github.io/projects/gaussian-grids/index.html" target="_blank" rel="noopener noreferrer"><papertitle>
-        Frequency-Adaptive Gaussian Grids for Efficient Image Representation
-      </papertitle></a>
-      <br>
-      <a class="a2" href="https://evdkv.github.io/" target="_blank">Anatolii Evdokimov</a>,
-      <a class="a2" href="https://sdiolatz.info" target="_blank">Stavros Diolatzis</a>,
-      <strong>Bingxuan Li</strong>,
-      <a class="a2" href="https://akshayjindal.com/" target="_blank">Akshay Jindal</a>,
-      <a class="a2" href="https://patsorn.me" target="_blank">Patsorn Sangkloy</a>,
-      <a class="a2" href="https://qisun.me" target="_blank">Qi Sun</a>
-      <br>
-      <em><strong>WACV 2027</strong></em>
-      <br>
-      <a href="https://evdkv.github.io/projects/gaussian-grids/index.html" target="_blank" rel="noopener noreferrer">Project</a>
-      <p>
-        We develop frequency-adaptive Gaussian grids for efficient image representation.
-      </p>
-    </td>
-  </tr>
-
-  <!----------------------------------------------------------------------->
-  <!------------------------------ Projects ------------------------------->
-  <!----------------------------------------------------------------------->
-  <table style="width:100%;border:0px;border-spacing:0px 35px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <br>
-    <heading>Selected Projects</heading>
-    <br>
-
-    <tr>
-      <td style="width:42%">
-        <img src='images/water.png' width="250">
-      </td>
-      <td style="width:60%;vertical-align:middle">
-          <a href="https://github.com/bingxuan-li/EasyRender" target="_blank">
-            <papertitle>EasyRender&nbsp;</papertitle> <img src="icons/github-icon.png" alt="Github" width="14" height="14">
-          </a>
-          <p> 
-            We present EasyRender, a scalable, high-performance 
-            ray tracing renderer built upon OptiX 8.0, featuring modular architecture,
-            support for pbrt-v3 scenes and Disney Principled Materials, 
-            and implementations of advanced physically based rendering algorithms.
-          </p>
-      </td>
-    </tr>
-
-    <tr>
-      <td style="width:42%">
-          <img src='images/ROMA.png' width="250">
-      </td>
-      <td style="width:50%">
-        <a href="https://github.com/Potato256/my-mitsuba" target="_blank">
-          <papertitle>ROMA on Mitsuba&nbsp;</papertitle> <img src="icons/github-icon.png" alt="Github" width="14" height="14">
-        </a>
-        <p> 
-          This project explores the further applications of 
-            <a href="https://zheng95z.github.io/publications/roma23">ROMA</a>
-          in rendering, implemented on Mitsuba 0.6. 
-          We primarily focused on enhancing the performance of ray tracing using ROMA, a novel acceleration method.
-        </p>
-      </td>
-    </tr>
-
-  <!-- Services -->
-
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <br>
-      <heading>Services</heading>
-    <br>
-    <td style="padding:10px;width:30%;vertical-align:middle">
-      <p style="font-size: 15px;">
-        <strong>Reviewer</strong>: SIGGRAPH, SIGGRAPH Asia, TVCG, PG
-    
-
-    </td></tr>
-  </tbody></table>
-
-
-  <!-- Miscellaneous -->
-
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;line-height:1.5;"><tbody>
-    <br>
-      <heading>About Me</heading>
-    <br>
-    <td style="padding:10px;width:30%;vertical-align:middle">
-      <p style="font-size: 15px;">
-        I enjoy reading, gaming, photography and other nerdy stuffs outside of work.     
-        </td></tr>
-  </tbody></table>
-  
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-      <td style="text-align:center">
-      <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=a&t=tt&d=NeZzG10WdpN8qzKkIbSsdvul2fS8zmGQF4mQ3TPy4wY&co=ffffff&ct=5b5858'></script>
-    </td>
-    </tr>
-  </table>
-  <!-- Aknowledgements -->
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr>
-      <hr>
-        <p style="text-align:center">
-          This homepage is designed based on 
-            <a href="https://jonbarron.info/">Jon Barron</a>
-          's website and deployed on <a href="https://pages.github.com/">Github Pages</a>. Last updated: Dec. 3, 2026
-          <br>
-          © 2026 Bingxuan Li
-        </p>
-      </td>
-      </tr>
-  </tbody></table>
- 
 </body>
 </html>
